@@ -60,10 +60,37 @@ for (const record of cases) {
   });
 }
 
-test('reordering a sheet does not reassign the greetings', () => {
-  const invitations = cases.map(({id}) => ({id})).reverse();
-  assert.deepEqual(preview(invitations, cases), cases.map(({id, greeting}) =>
-    ({id, firstLine: greeting})).reverse());
+// Six different first lines make a wrong match visible in the preview.
+function* permutations(rows) {
+  if (rows.length === 0) {
+    yield [];
+    return;
+  }
+  for (const [i, row] of rows.entries()) {
+    const rest = rows.slice(0, i).concat(rows.slice(i + 1));
+    for (const tail of permutations(rest)) yield [row, ...tail];
+  }
+}
+
+test('reordering either sheet preserves the correct greeting for each invitation', () => {
+  const invitations = cases.map(({id}) => ({id}));
+  const expected = cases.map(({id, greeting}) => ({id, firstLine: greeting}));
+  assert.deepEqual(preview([...invitations].reverse(), cases), [...expected].reverse());
+
+  assert.equal(new Set(cases.map(row => row.id)).size, 6);
+  assert.equal(new Set(cases.map(row => row.greeting)).size, 6);
+  const seen = new Set();
+  let mismatchedByPosition = 0;
+  for (const contacts of permutations(cases)) {
+    seen.add(JSON.stringify(contacts.map(row => row.id)));
+    // Keep the invitations fixed. Count an order once if ANY greeting is misplaced.
+    if (contacts.some((row, i) => greeting(row) !== expected[i].firstLine)) {
+      mismatchedByPosition++;
+    }
+    assert.deepEqual(preview(invitations, contacts), expected);
+  }
+  assert.equal(seen.size, 720);
+  assert.equal(mismatchedByPosition, 719);
 });
 
 test('fail the entire preview for ambiguous or unmatched rows', () => {
