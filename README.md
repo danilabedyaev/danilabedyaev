@@ -11,6 +11,8 @@ I’m a full-stack developer in Berlin. I build Android apps, AI tools and digit
 - [DigiSec Signature](https://danielworks.org/#digisec) lets nonprofit partners sign documents across borders and verify incoming PDFs.
 - [Polyvox](https://polyvox.live/) delivers live subtitles for multilingual events. We tested it with nonprofits in Berlin. Development is currently paused.
 
+I also build entertainment apps, including [MiniMe](https://minime.click/photo-guide.html), [Сказкино](https://skazka.cloud/) and [По звёздам](https://www.pozvezdam.com/) ([Oraclely](https://www.oraclely.pro/) in English).
+
 ## Обо мне
 
 Я [Данила Бедяев](https://danielworks.org/ru/#experience), разработчик из Берлина. Работаю с командами НКО от первого прототипа до запуска и поддержки сервиса. В портфолио показываю, как устроены проекты и какие задачи они решают.
